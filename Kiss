@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kissmiss 🌹</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: pink;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Start screen */
+#start {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+button {
+  padding: 15px 35px;
+  font-size: 20px;
+  border-radius: 15px;
+  border: none;
+  background: hotpink;
+  color: black;
+  cursor: pointer;
+}
+
+/* Main scene */
+#scene {
+  display: none;
+  padding-top: 60px;
+}
+
+.rose {
+  position: absolute;
+  top: -40px;
+  font-size: 30px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+  <h1>💖 Kissmiss 💖</h1>
+  <p>Tap to open 🌹</p>
+  <button onclick="openGift()">Open</button>
+</div>
+
+<div id="scene">
+  <h1>🌹 Happy Rose Day 🌹</h1>
+  <h2>For You 💋</h2>
+</div>
+
+<script>
+function openGift() {
+  document.getElementById("start").style.display = "none";
+  document.getElementById("scene").style.display = "block";
+
+  setInterval(() => {
+    const rose = document.createElement("div");
+    rose.className = "rose";
+    rose.innerHTML = "🌹";
+    rose.style.left = Math.random() * 100 + "vw";
+    rose.style.animationDuration = (3 + Math.random() * 4) + "s";
+    document.body.appendChild(rose);
+
+    setTimeout(() => rose.remove(), 7000);
+  }, 200);
+}
+</script>
+
+</body>
+</html>
